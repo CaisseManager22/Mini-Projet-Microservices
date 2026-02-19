@@ -1,0 +1,51 @@
+# Configuration par défaut pour tous les services
+spring:
+  datasource:
+    url: jdbc:h2:mem:hospitaldb
+    driver-class-name: org.h2.Driver
+    username: sa
+    password: password
+    
+  h2:
+    console:
+      enabled: true
+      path: /h2-console
+      
+  jpa:
+    database-platform: org.hibernate.dialect.H2Dialect
+    hibernate:
+      ddl-auto: create-drop
+    show-sql: true
+    properties:
+      hibernate:
+        format_sql: true
+
+# Configuration Resilience4j pour tous les services
+resilience4j:
+  circuitbreaker:
+    instances:
+      patientService:
+        failure-rate-threshold: 50
+        minimum-number-of-calls: 5
+        wait-duration-in-open-state: 30s
+        sliding-window-size: 10
+        sliding-window-type: count_based
+        
+  retry:
+    instances:
+      patientService:
+        max-attempts: 3
+        wait-duration: 1s
+        retry-exceptions:
+          - java.lang.Exception
+          
+  timelimiter:
+    instances:
+      patientService:
+        timeout-duration: 3s
+        cancel-running-future: true
+
+logging:
+  level:
+    com.hospital: DEBUG
+    org.springframework.web: DEBUG

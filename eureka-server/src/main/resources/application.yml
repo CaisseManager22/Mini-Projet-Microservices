@@ -1,0 +1,26 @@
+server:
+  port: 8761
+
+spring:
+  application:
+    name: eureka-server
+
+eureka:
+  client:
+    register-with-eureka: false
+    fetch-registry: false
+    service-url:
+      defaultZone: http://localhost:8761/eureka
+    registry-fetch-interval-seconds: 1   # fetch registry every 1 second for fast detection
+  server:
+    enable-self-preservation: false
+    eviction-interval-timer-in-ms: 1000  # check for expired instances every 1 second
+    renewal-percent-threshold: 0.25  # lower threshold for faster eviction
+    renewal-threshold-update-interval-ms: 5000  # update threshold more frequently
+    response-cache-auto-expiration-in-seconds: 10  # cache expiration for faster updates
+    use-read-only-response-cache: false  # disable read-only cache for immediate updates
+
+logging:
+  level:
+    com.hospital: DEBUG
+    org.springframework.cloud.netflix.eureka: DEBUG

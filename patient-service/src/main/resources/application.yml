@@ -1,0 +1,39 @@
+server:
+  port: 8081
+
+spring:
+  application:
+    name: PATIENT-SERVICE
+  config:
+    import: optional:configserver:http://localhost:8888
+  datasource:
+    url: jdbc:h2:mem:testdb
+    driverClassName: org.h2.Driver
+    username: sa
+    password: password
+  h2:
+    console:
+      enabled: true
+      path: /h2-console
+  jpa:
+    hibernate:
+      ddl-auto: update
+
+eureka:
+  client:
+    service-url:
+      defaultZone: http://localhost:8761/eureka
+    register-with-eureka: true
+    fetch-registry: true
+    registry-fetch-interval-seconds: 5  # fetch registry every 5 seconds
+  instance:
+    lease-renewal-interval-in-seconds: 10  # send heartbeat every 10 seconds
+    lease-expiration-duration-in-seconds: 30  # expire after 30 seconds of missed heartbeats
+    metadata-map:
+      zone: primary
+      instanceId: ${spring.application.name}:${random.value}
+
+logging:
+  level:
+    com.hospital: DEBUG
+    org.springframework.web: DEBUG
